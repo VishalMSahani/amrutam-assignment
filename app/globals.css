@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 6%;
+    --primary: 121 27% 31%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 107 49% 92%;
+    --secondary-foreground: 121 27% 25%;
+    --muted: 120 20% 92%;
+    --muted-foreground: 120 9% 36%;
+    --accent: 107 49% 92%;
+    --accent-foreground: 121 27% 25%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 121 12% 85%;
+    --input: 121 12% 85%;
+    --ring: 121 27% 31%;
+    --chart-1: 121 27% 31%;
+    --chart-2: 107 49% 52%;
+    --chart-3: 97 35% 42%;
+    --chart-4: 137 20% 62%;
+    --chart-5: 96 12% 52%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 120 12% 8%;
+    --foreground: 0 0% 98%;
+    --card: 120 12% 10%;
+    --card-foreground: 0 0% 98%;
+    --popover: 120 12% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 120 32% 48%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 120 20% 18%;
+    --secondary-foreground: 107 49% 92%;
+    --muted: 120 12% 16%;
+    --muted-foreground: 107 15% 70%;
+    --accent: 120 20% 18%;
+    --accent-foreground: 107 49% 92%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 120 12% 18%;
+    --input: 120 12% 18%;
+    --ring: 120 32% 48%;
+    --chart-1: 120 32% 48%;
+    --chart-2: 107 49% 62%;
+    --chart-3: 97 35% 52%;
+    --chart-4: 137 20% 72%;
+    --chart-5: 96 12% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
