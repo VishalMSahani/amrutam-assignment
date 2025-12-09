@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { StepIndicator } from '@/components/add-product/step-indicator';
 import { GeneralInformation } from '@/components/add-product/step1-general-information';
@@ -85,7 +85,7 @@ const initialData: ProductData = {
   }
 };
 
-export default function AddProductPage() {
+function AddProductContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const productId = searchParams.get('id');
@@ -262,5 +262,13 @@ export default function AddProductPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function AddProductPage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center min-h-screen">Loading...</div>}>
+      <AddProductContent />
+    </Suspense>
   );
 }
